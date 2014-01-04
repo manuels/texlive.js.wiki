@@ -20,3 +20,6 @@ This file must be mapped to an URL. Say, the compiler should automatically downl
 Note that the [same-origin policy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Same_origin_policy_for_JavaScript?redirectlocale=en-US&redirectslug=JavaScript%2FSame_origin_policy_for_JavaScript) applies.
 
 The state of the virtual filesystem is only saved in memory and will be reset for each PDFTeX instance (and after the page is reloaded, of course).
+
+## What are these binary files?
+The latex compiler PDFTeX is written using [WEB](https://en.wikipedia.org/wiki/WEB). When compiling PDFTeX the `Makefile` will require these binary programs (`ctangle`, `ctangleboot`, `fixwrites`, `splitup`, `tangle`, `tangleboot`, `tie` and `web2c`) to convert the WEB code to C. Since we are generating javascript instead binaries, we need these binary copies of these tools.
