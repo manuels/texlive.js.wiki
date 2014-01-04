@@ -48,4 +48,4 @@ instead create a new instance each time you want to compile:
     pdftex = new PDFTeX();
     pdftex.compile();
 
-Opiton 2) Your LaTeX document requires a lot of memory. You can adjust the memory PDFTeX will use by calling `pdftex.set_TOTAL_MEMORY(memsize_in_bytes)`. This call will return a promise.
+Option 2) Your LaTeX document requires a lot of memory. You can adjust the memory PDFTeX will use by calling `pdftex.set_TOTAL_MEMORY(memsize_in_bytes)`. This call will return a promise.
