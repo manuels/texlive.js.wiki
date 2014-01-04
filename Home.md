@@ -8,7 +8,7 @@ Adding files can be achieved by using the wrappers for emscripten's [Filesystem 
 
 For example, the latex command
 
-    \includegraphics[height=5cm, keepaspectratio]{/images/my_kitten}
+    \includegraphics{/images/my_kitten}
 
 will try to include an image file named `mykitten.jpg` in the directory `/images`.
 This file must be mapped to an URL. Say, the compiler should automatically download the image `/images/mykitten.jpg` from the URL `http://www.kittens.net/cute_kitten2312.jpg`. Then you must call these commands
