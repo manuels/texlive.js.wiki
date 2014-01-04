@@ -14,7 +14,7 @@ will try to include an image file named `mykitten.jpg` in the directory `/images
 This file must be mapped to an URL. Say, the compiler should automatically download the image `/images/mykitten.jpg` from the URL `http://www.kittens.net/cute_kitten2312.jpg`. Then you must call these commands
 *before* invoking `pdftex.compile()`:
 
-    pdftex.createPath('/', 'images', /*canRead=*/true, /*canWrite=*/true);
+    pdftex.FS_createPath('/', 'images', /*canRead=*/true, /*canWrite=*/true);
     pdftex.FS_createLazyFile('/images', 'mykitten.jpg', 'http://www.kittens.net/cute_kitten2312.jpg', /*canRead=*/true, /*canWrite=*/true);
 
 Note that the [same-origin policy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Same_origin_policy_for_JavaScript?redirectlocale=en-US&redirectslug=JavaScript%2FSame_origin_policy_for_JavaScript) applies.
