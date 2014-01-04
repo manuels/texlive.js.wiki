@@ -27,3 +27,22 @@ The state of the virtual filesystem is only saved in memory and will be reset fo
 
 ## What are these binary files?
 The latex compiler PDFTeX is written using [WEB](https://en.wikipedia.org/wiki/WEB). When compiling PDFTeX the `Makefile` would originally generate some tools and use them (`ctangle`, `ctangleboot`, `fixwrites`, `splitup`, `tangle`, `tangleboot`, `tie` and `web2c`) to convert the WEB code to C. Since we are generating javascript instead binaries, we need these binary copies of these tools.
+
+## I'm getting the error message "Cannot enlarge memory arrays in asm.js."
+
+  Cannot enlarge memory arrays in asm.js. Either (1) compile with -s TOTAL_MEMORY=X with X higher than the current value 67108864, or (2) set Module.TOTAL_MEMORY before the program runs. 
+
+Option 1) You used an instance of PDFTeX twice. E.g. you did the following:
+
+  var pdftex = new PDFTeX();
+  pdftex.compile();
+  pdftex.compile();
+
+instead create a new instance each time you want to compile:
+
+  var pdftex = new PDFTeX();
+  pdftex.compile();
+  pdftex = new PDFTeX();
+  pdftex.compile();
+
+Opiton 2) Your LaTeX document requires a lot of memory. You can adjust the memory PDFTeX will use by calling `pdftex.set_TOTAL_MEMORY(memsize_in_bytes)`. This call will return a promise.
