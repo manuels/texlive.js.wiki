@@ -2,6 +2,9 @@ Welcome to the texlive.js wiki!
 
 # FAQ
 
+## How can I build it myself?
+Just install [Emscripten](emscripten.org), checkout this project using Git and run `make`.
+
 ## Adding custom files/images
 If you want to add a file (for example an image) to your latex document, you can add these files to the virtual filesystem of the latex compiler. Note that this filesystem is always UNIX-like, even if the browser runs on Windows. So use slashes (/) instead of backslashes (\).
 Adding files can be achieved by using the wrappers for emscripten's [Filesystem API](https://github.com/kripken/emscripten/wiki/Filesystem-API)
