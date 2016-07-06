@@ -17,11 +17,13 @@ will try to include an image file named `mykitten.jpg` in the directory `/images
 This file must be mapped to an URL. Say, the compiler should automatically download the image `/images/mykitten.jpg` from the URL `http://www.kittens.net/cute_kitten2312.jpg`. Then you must call these commands
 *before* invoking `pdftex.compile()`:
 
-    pdftex.FS_createPath('/', 'images', /*canRead=*/true, /*canWrite=*/true).then(function() {
-      pdftex.FS_createLazyFile('/images', 'mykitten.jpg', 'http://www.kittens.net/cute_kitten2312.jpg', /*canRead=*/true, /*canWrite=*/true).then(function() {
-        pdftex.compile(...);
-      });
-    });
+```js
+pdftex.FS_createPath('/', 'images', /*canRead=*/true, /*canWrite=*/true).then(function() {
+  pdftex.FS_createLazyFile('/images', 'mykitten.jpg', 'http://www.kittens.net/cute_kitten2312.jpg', /*canRead=*/true, /*canWrite=*/true).then(function() {
+    pdftex.compile(...);
+  });
+});
+```
 
 As you can see, these wrapper functions return promises.
 Note that the [same-origin policy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Same_origin_policy_for_JavaScript?redirectlocale=en-US&redirectslug=JavaScript%2FSame_origin_policy_for_JavaScript) applies.
@@ -40,15 +42,19 @@ Looks like the module you want to use is not installed. To keep the filesize low
 
 Option 1) You used an instance of PDFTeX twice. E.g. you did the following:
 
-    var pdftex = new PDFTeX();
-    pdftex.compile();
-    pdftex.compile();
+```js
+var pdftex = new PDFTeX();
+pdftex.compile();
+pdftex.compile();
+```
 
 instead create a new instance each time you want to compile:
 
-    var pdftex = new PDFTeX();
-    pdftex.compile();
-    pdftex = new PDFTeX();
-    pdftex.compile();
+```js
+var pdftex = new PDFTeX();
+pdftex.compile();
+pdftex = new PDFTeX();
+pdftex.compile();
+```
 
 Option 2) Your LaTeX document requires a lot of memory. You can adjust the memory PDFTeX will use by calling `pdftex.set_TOTAL_MEMORY(memsize_in_bytes)`. This call will return a promise.
