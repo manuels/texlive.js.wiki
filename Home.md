@@ -37,6 +37,18 @@ The LaTeX compiler PDFTeX is written using [WEB](https://en.wikipedia.org/wiki/W
 ## I'm getting an error message like "! LaTeX Error: File '...' not found."
 Looks like the module you want to use is not installed. To keep the filesize low, TeXliveJS only installs the `basic` scheme of TeXlive. Checkout the `./texlive:` section of the `Makefile` and the TeXlive documentation to figure out how to install specific modules and write a HOWTO to this page where you explain how you did it (because I could not figure out how to do this). You could also use the the `full` scheme.
 
+- Grab .tds.zip of package from CTAN
+- Unzip the .tds.zip package to `./texlive/texmf-dist/` 
+- Update `./texlive.lst` and `./texlive/texmf-dist/ls-R` by running the following (I have this saved as `./updatepackages.sh`)
+```
+#! /bin/bash
+find texlive -type d -exec echo {}/. \; | sed 's/^texlive//g' >texlive.lst
+find texlive -type f | sed 's/^texlive//g' >>texlive.lst
+cd texlive/texmf-dist/
+ls -R -1 > ls-R
+```
+
+
 ## I'm getting the error message "Cannot enlarge memory arrays in asm.js."
 
 Either (1) compile with `-s TOTAL_MEMORY=X` with `X` higher than the current value `67108864`, or (2) set `Module.TOTAL_MEMORY` before the program runs.
