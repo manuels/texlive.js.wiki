@@ -1,5 +1,9 @@
 Welcome to the texlive.js wiki!
 
+# Demo 
+If you want to check, how you can compile a LaTeX source document in a browser please checkout the 
+* [texlive.js online demo](http://manuels.github.io/texlive.js/)
+
 # FAQ
 
 ## How can I build it myself?
